@@ -1,5 +1,7 @@
 # What Gemini 4 Neon Is Actually Best At (Tested vs Claude Opus 5.5)
 
+The video: https://youtu.be/4TfYQfIOh-w
+
 Every model got the same prompts, one try each, and every result is here as it came. Prices are each maker's list price for the tokens the model used.
 
 ## What Gemini 4 Neon Is Actually Best At (Tested vs Claude Opus 5.5)
