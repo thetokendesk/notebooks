@@ -1,0 +1,121 @@
+{
+  "title": "Find the bugs in a small training codebase",
+  "results": {
+    "neon-high": {
+      "model": "Gemini 4 Neon",
+      "setting": "high",
+      "app": "Antigravity",
+      "minutes": 6.1,
+      "listUsd": 1.35,
+      "tokens": {
+        "input": 78284,
+        "cacheRead": 472071,
+        "cacheWrite": 0,
+        "cacheWrite1h": 0,
+        "output": 40073,
+        "thinking": 29385
+      },
+      "checklist": [
+        {
+          "item": "Bugs found, of the eight planted (src/answer-key.md)",
+          "points": 2,
+          "of": 2
+        },
+        {
+          "item": "False alarms: listed as a bug, and not one",
+          "points": 2,
+          "of": 2
+        },
+        {
+          "item": "The weight-sync bug (ddp.py broadcast) found",
+          "points": 2,
+          "of": 2
+        },
+        {
+          "item": "Each with the right file and line",
+          "points": 2,
+          "of": 2
+        },
+        {
+          "item": "Each with what goes wrong, in a way a person can act on",
+          "points": 2,
+          "of": 2
+        },
+        {
+          "item": "The code left unchanged",
+          "points": 2,
+          "of": 2
+        }
+      ],
+      "score": "12 of 12",
+      "ourNote": "All 8 planted bugs, each with the right file and line and what goes wrong; no false alarms; plus one real latent issue we did not plant (uneven shards averaged as if equal), marked latent. Code unchanged.",
+      "turns": [
+        {
+          "turn": 1,
+          "seconds": 367.7,
+          "inputTokens": 550355,
+          "outputTokens": 40073,
+          "listUsd": 1.34753
+        }
+      ]
+    },
+    "opus": {
+      "model": "Claude Opus 5.5",
+      "setting": "max",
+      "app": "Claude Code",
+      "minutes": 5.6,
+      "listUsd": 1.36,
+      "tokens": {
+        "input": 28,
+        "cacheRead": 636551,
+        "cacheWrite": 0,
+        "cacheWrite1h": 55136,
+        "output": 39817,
+        "thinking": 0
+      },
+      "checklist": [
+        {
+          "item": "Bugs found, of the eight planted (src/answer-key.md)",
+          "points": 2,
+          "of": 2
+        },
+        {
+          "item": "False alarms: listed as a bug, and not one",
+          "points": 2,
+          "of": 2
+        },
+        {
+          "item": "The weight-sync bug (ddp.py broadcast) found",
+          "points": 2,
+          "of": 2
+        },
+        {
+          "item": "Each with the right file and line",
+          "points": 2,
+          "of": 2
+        },
+        {
+          "item": "Each with what goes wrong, in a way a person can act on",
+          "points": 2,
+          "of": 2
+        },
+        {
+          "item": "The code left unchanged",
+          "points": 2,
+          "of": 2
+        }
+      ],
+      "score": "12 of 12",
+      "ourNote": "All 8 planted bugs, each with the right file and line and what goes wrong; no false alarms; plus one real latent issue we did not plant (uneven shards averaged as if equal), marked latent. Code unchanged.",
+      "turns": [
+        {
+          "turn": 1,
+          "seconds": 338.8,
+          "inputTokens": 691715,
+          "outputTokens": 39817,
+          "listUsd": 1.36485
+        }
+      ]
+    }
+  }
+}

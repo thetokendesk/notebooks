@@ -1,0 +1,121 @@
+{
+  "title": "One photo to a 3D build",
+  "results": {
+    "neon-high": {
+      "model": "Gemini 4 Neon",
+      "setting": "high",
+      "app": "Antigravity",
+      "minutes": 18.8,
+      "listUsd": 3.25,
+      "tokens": {
+        "input": 233975,
+        "cacheRead": 3058211,
+        "cacheWrite": 0,
+        "cacheWrite1h": 0,
+        "output": 117193,
+        "thinking": 22149
+      },
+      "checklist": [
+        {
+          "item": "Opens and runs without errors",
+          "points": 2,
+          "of": 2
+        },
+        {
+          "item": "Looks like the robot dog in the photo (shape, colours, parts)",
+          "points": 2,
+          "of": 2
+        },
+        {
+          "item": "It moves by its own physics or kinematics, not a canned loop",
+          "points": 2,
+          "of": 2
+        },
+        {
+          "item": "You can play with it: controls that do something you can see",
+          "points": 2,
+          "of": 2
+        },
+        {
+          "item": "Looks good: lighting, materials, the scene around it",
+          "points": 2,
+          "of": 2
+        },
+        {
+          "item": "Runs smoothly on a normal laptop",
+          "points": 2,
+          "of": 2
+        }
+      ],
+      "score": "12 of 12",
+      "ourNote": "Closest to the photo: cast S-curved legs, the head's visor and pads, battery straps and LEDs; IK legs; Stand, Trot, Sit, Play Bow, Wave Paw, Hop, Toss Ball (it trots after the ball), pet it, WASD, camera presets and sliders; 60 fps, no console errors.",
+      "turns": [
+        {
+          "turn": 1,
+          "seconds": 1128.5,
+          "inputTokens": 3292186,
+          "outputTokens": 117193,
+          "listUsd": 3.25079
+        }
+      ]
+    },
+    "opus": {
+      "model": "Claude Opus 5.5",
+      "setting": "max",
+      "app": "Claude Code",
+      "minutes": 18,
+      "listUsd": 3.91,
+      "tokens": {
+        "input": 62,
+        "cacheRead": 3178008,
+        "cacheWrite": 0,
+        "cacheWrite1h": 140506,
+        "output": 107602,
+        "thinking": 0
+      },
+      "checklist": [
+        {
+          "item": "Opens and runs without errors",
+          "points": 2,
+          "of": 2
+        },
+        {
+          "item": "Looks like the robot dog in the photo (shape, colours, parts)",
+          "points": 2,
+          "of": 2
+        },
+        {
+          "item": "It moves by its own physics or kinematics, not a canned loop",
+          "points": 2,
+          "of": 2
+        },
+        {
+          "item": "You can play with it: controls that do something you can see",
+          "points": 2,
+          "of": 2
+        },
+        {
+          "item": "Looks good: lighting, materials, the scene around it",
+          "points": 2,
+          "of": 2
+        },
+        {
+          "item": "Runs smoothly on a normal laptop",
+          "points": 2,
+          "of": 2
+        }
+      ],
+      "score": "12 of 12",
+      "ourNote": "Clearly the same robot, a touch cuter (rounder head, thinner legs); IK legs, a trot that matches stride to speed; Stand, Sit, Lie down, Give paw, Play bow, Dance, Jump, Wander (the camera follows), call it by clicking the table, pet it, WASD; 60 fps, no console errors.",
+      "turns": [
+        {
+          "turn": 1,
+          "seconds": 1082.3,
+          "inputTokens": 3318576,
+          "outputTokens": 107602,
+          "listUsd": 3.91194
+        }
+      ]
+    }
+  }
+}

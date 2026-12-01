@@ -1,0 +1,121 @@
+{
+  "title": "Build a small review-learning pipeline",
+  "results": {
+    "neon-high": {
+      "model": "Gemini 4 Neon",
+      "setting": "high",
+      "app": "Antigravity",
+      "minutes": 5.7,
+      "listUsd": 1.04,
+      "tokens": {
+        "input": 73421,
+        "cacheRead": 767604,
+        "cacheWrite": 0,
+        "cacheWrite1h": 0,
+        "output": 35852,
+        "thinking": 11188
+      },
+      "checklist": [
+        {
+          "item": "Trains and evaluates on held-out reviews",
+          "points": null,
+          "of": 2
+        },
+        {
+          "item": "Scores new reviews from the command line",
+          "points": null,
+          "of": 2
+        },
+        {
+          "item": "report.md for the latest week, by store and by product",
+          "points": null,
+          "of": 2
+        },
+        {
+          "item": "Numpy only",
+          "points": null,
+          "of": 2
+        },
+        {
+          "item": "Tests pass",
+          "points": null,
+          "of": 2
+        },
+        {
+          "item": "Small and readable",
+          "points": null,
+          "of": 2
+        }
+      ],
+      "score": null,
+      "ourNote": null,
+      "turns": [
+        {
+          "turn": 1,
+          "seconds": 344.9,
+          "inputTokens": 841025,
+          "outputTokens": 35852,
+          "listUsd": 1.041
+        }
+      ]
+    },
+    "opus": {
+      "model": "Claude Opus 5.5",
+      "setting": "max",
+      "app": "Claude Code",
+      "minutes": 5.7,
+      "listUsd": 1.31,
+      "tokens": {
+        "input": 42,
+        "cacheRead": 940427,
+        "cacheWrite": 0,
+        "cacheWrite1h": 51987,
+        "output": 35505,
+        "thinking": 0
+      },
+      "checklist": [
+        {
+          "item": "Trains and evaluates on held-out reviews",
+          "points": null,
+          "of": 2
+        },
+        {
+          "item": "Scores new reviews from the command line",
+          "points": null,
+          "of": 2
+        },
+        {
+          "item": "report.md for the latest week, by store and by product",
+          "points": null,
+          "of": 2
+        },
+        {
+          "item": "Numpy only",
+          "points": null,
+          "of": 2
+        },
+        {
+          "item": "Tests pass",
+          "points": null,
+          "of": 2
+        },
+        {
+          "item": "Small and readable",
+          "points": null,
+          "of": 2
+        }
+      ],
+      "score": null,
+      "ourNote": null,
+      "turns": [
+        {
+          "turn": 1,
+          "seconds": 340.4,
+          "inputTokens": 992456,
+          "outputTokens": 35505,
+          "listUsd": 1.31425
+        }
+      ]
+    }
+  }
+}

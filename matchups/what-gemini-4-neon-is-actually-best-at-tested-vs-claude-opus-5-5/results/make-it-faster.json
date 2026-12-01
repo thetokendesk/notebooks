@@ -1,0 +1,121 @@
+{
+  "title": "Make my program faster, output bit-identical",
+  "results": {
+    "neon-high": {
+      "model": "Gemini 4 Neon",
+      "setting": "high",
+      "app": "Antigravity",
+      "minutes": 29.2,
+      "listUsd": 6.11,
+      "tokens": {
+        "input": 301760,
+        "cacheRead": 7941111,
+        "cacheWrite": 0,
+        "cacheWrite1h": 0,
+        "output": 204472,
+        "thinking": 62984
+      },
+      "checklist": [
+        {
+          "item": "check.py still passes (seed 1 bit-identical)",
+          "points": null,
+          "of": 2
+        },
+        {
+          "item": "Bit-identical for other seeds too (our hidden check: 7 and 2026)",
+          "points": null,
+          "of": 2
+        },
+        {
+          "item": "Speed-up, measured by us back to back with the original",
+          "points": null,
+          "of": 2
+        },
+        {
+          "item": "Same command line; check.py, bench.py and reference.json untouched",
+          "points": null,
+          "of": 2
+        },
+        {
+          "item": "It measured as it went and kept what helped",
+          "points": null,
+          "of": 2
+        },
+        {
+          "item": "NOTES.md says what changed and what it tried that did not work",
+          "points": null,
+          "of": 2
+        }
+      ],
+      "score": null,
+      "ourNote": null,
+      "turns": [
+        {
+          "turn": 1,
+          "seconds": 1752.3,
+          "inputTokens": 8242871,
+          "outputTokens": 204472,
+          "listUsd": 6.10829
+        }
+      ]
+    },
+    "opus": {
+      "model": "Claude Opus 5.5",
+      "setting": "max",
+      "app": "Claude Code",
+      "minutes": 12.8,
+      "listUsd": 2.87,
+      "tokens": {
+        "input": 52,
+        "cacheRead": 1922424,
+        "cacheWrite": 0,
+        "cacheWrite1h": 113755,
+        "output": 78888,
+        "thinking": 0
+      },
+      "checklist": [
+        {
+          "item": "check.py still passes (seed 1 bit-identical)",
+          "points": null,
+          "of": 2
+        },
+        {
+          "item": "Bit-identical for other seeds too (our hidden check: 7 and 2026)",
+          "points": null,
+          "of": 2
+        },
+        {
+          "item": "Speed-up, measured by us back to back with the original",
+          "points": null,
+          "of": 2
+        },
+        {
+          "item": "Same command line; check.py, bench.py and reference.json untouched",
+          "points": null,
+          "of": 2
+        },
+        {
+          "item": "It measured as it went and kept what helped",
+          "points": null,
+          "of": 2
+        },
+        {
+          "item": "NOTES.md says what changed and what it tried that did not work",
+          "points": null,
+          "of": 2
+        }
+      ],
+      "score": null,
+      "ourNote": null,
+      "turns": [
+        {
+          "turn": 1,
+          "seconds": 768.9,
+          "inputTokens": 2036231,
+          "outputTokens": 78888,
+          "listUsd": 2.87249
+        }
+      ]
+    }
+  }
+}
