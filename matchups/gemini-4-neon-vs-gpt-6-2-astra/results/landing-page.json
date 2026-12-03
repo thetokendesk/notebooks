@@ -1,0 +1,121 @@
+{
+  "title": "Product launch landing page",
+  "results": {
+    "neon": {
+      "model": "Gemini 4 Neon",
+      "setting": "xhigh",
+      "app": "Antigravity",
+      "minutes": 10.7,
+      "listUsd": 1.69,
+      "tokens": {
+        "input": 128344,
+        "cacheRead": 1824892,
+        "cacheWrite": 0,
+        "cacheWrite1h": 0,
+        "output": 48427,
+        "thinking": 20530
+      },
+      "checklist": [
+        {
+          "item": "The first screen sells it",
+          "points": 2,
+          "of": 2
+        },
+        {
+          "item": "Copy in the brand's voice, with the brief's facts",
+          "points": 2,
+          "of": 2
+        },
+        {
+          "item": "Waitlist form works (validates, confirms)",
+          "points": 2,
+          "of": 2
+        },
+        {
+          "item": "Looks great on a phone and a laptop",
+          "points": 2,
+          "of": 2
+        },
+        {
+          "item": "Brand applied; photos sharp, not stretched",
+          "points": 2,
+          "of": 2
+        },
+        {
+          "item": "Loads fast, works offline",
+          "points": 2,
+          "of": 2
+        }
+      ],
+      "score": "12 of 12",
+      "ourNote": "offer maths in the form; form at the bottom",
+      "turns": [
+        {
+          "turn": 1,
+          "seconds": 642,
+          "inputTokens": 1953236,
+          "outputTokens": 48427,
+          "listUsd": 1.69312
+        }
+      ]
+    },
+    "astra-max": {
+      "model": "GPT-6.2 Astra",
+      "setting": "max",
+      "app": "Codex",
+      "minutes": 26.3,
+      "listUsd": 4.14,
+      "tokens": {
+        "input": 126123,
+        "cacheRead": 2686976,
+        "cacheWrite": 0,
+        "cacheWrite1h": 0,
+        "output": 51530,
+        "thinking": 0
+      },
+      "checklist": [
+        {
+          "item": "The first screen sells it",
+          "points": 2,
+          "of": 2
+        },
+        {
+          "item": "Copy in the brand's voice, with the brief's facts",
+          "points": 2,
+          "of": 2
+        },
+        {
+          "item": "Waitlist form works (validates, confirms)",
+          "points": 2,
+          "of": 2
+        },
+        {
+          "item": "Looks great on a phone and a laptop",
+          "points": 2,
+          "of": 2
+        },
+        {
+          "item": "Brand applied; photos sharp, not stretched",
+          "points": 2,
+          "of": 2
+        },
+        {
+          "item": "Loads fast, works offline",
+          "points": 2,
+          "of": 2
+        }
+      ],
+      "score": "12 of 12",
+      "ourNote": "join button and offer on the first screen; offline confirmation reads 'Saved on this device'; wrote a signup server too",
+      "turns": [
+        {
+          "turn": 1,
+          "seconds": 1577.2,
+          "inputTokens": 2813099,
+          "outputTokens": 51530,
+          "listUsd": 4.14497
+        }
+      ]
+    }
+  }
+}
