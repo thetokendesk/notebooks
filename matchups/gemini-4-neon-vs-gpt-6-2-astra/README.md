@@ -1,5 +1,7 @@
 # Gemini 4 Neon vs GPT-6.2 Astra
 
+The video: https://youtu.be/nUCZ-r8kRCc
+
 Every model got the same prompts, one try each, and every result is here as it came. Prices are each maker's list price for the tokens the model used.
 
 ## Gemini 4 Neon vs GPT-6.2 Astra
