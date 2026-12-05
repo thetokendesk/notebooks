@@ -1,0 +1,130 @@
+{
+ "song": "song.wav",
+ "vocal": "vocals.wav",
+ "lines": "lines.json",
+ "pictures": "../pictures",
+ "characters": {
+  "A": "Ava, a made-up AI office assistant: a woman in her early thirties with warm brown skin, dark curly hair in a high bun, small gold hoop earrings and a thin black headset microphone",
+  "M": "the boss on holiday: a man in a knit sweater relaxing by a fireplace in a snowy log cabin"
+ },
+ "shots": [
+  {
+   "id": "s01",
+   "kind": "sing",
+   "who": "A",
+   "picture": "01-goodbye.png",
+   "wear": "a fitted teal blazer over a white top",
+   "shot": "a bright modern office at golden hour, by the glass door",
+   "move": "push",
+   "action": "she waves goodbye and sings to camera with a cheeky smile",
+   "lines": [
+    0,
+    1
+   ],
+   "keep": "her dark curly hair in a high bun, gold hoop earrings, the headset microphone, the teal blazer and the office"
+  },
+  {
+   "id": "s02",
+   "kind": "sing",
+   "who": "A",
+   "picture": "02-unread.png",
+   "wear": "a fitted teal blazer over a white top",
+   "shot": "close-up, floating email windows with red unread badges around her",
+   "move": "push_close",
+   "action": "she grins, cracks her knuckles and sings",
+   "lines": [
+    2,
+    3
+   ],
+   "keep": "her dark curly hair in a high bun, gold hoop earrings, the headset microphone, the teal blazer and the office"
+  },
+  {
+   "id": "s03",
+   "kind": "sing",
+   "who": "A",
+   "picture": "03-calls.png",
+   "wear": "a fitted teal blazer over a white top",
+   "shot": "medium shot at her desk",
+   "move": "arc",
+   "action": "she juggles calls on her headset, pointing at a floating window, and sings",
+   "lines": [
+    4,
+    5
+   ],
+   "keep": "her dark curly hair in a high bun, gold hoop earrings, the headset microphone, the teal blazer and the office"
+  },
+  {
+   "id": "s04",
+   "kind": "sing",
+   "who": "A",
+   "picture": "04-chorus.png",
+   "wear": "a fitted teal blazer over a white top",
+   "shot": "medium wide, in the middle of the office, email windows swirling around her",
+   "move": "push",
+   "action": "arms open, she sings the chorus with joy",
+   "lines": [
+    6,
+    7
+   ],
+   "keep": "her dark curly hair in a high bun, gold hoop earrings, the headset microphone, the teal blazer and the office"
+  },
+  {
+   "id": "s05",
+   "kind": "play",
+   "who": "M",
+   "picture": "05-cabin.png",
+   "shot": "a cozy snowy log cabin at night by the fire",
+   "move": "push_obj",
+   "action": "he sips cocoa and smiles, his phone face-down on the table; nobody sings",
+   "lines": [
+    8,
+    8
+   ]
+  },
+  {
+   "id": "s06",
+   "kind": "sing",
+   "who": "A",
+   "picture": "06-typing.png",
+   "wear": "a fitted teal blazer over a white top",
+   "shot": "close-up at her laptop",
+   "move": "crash",
+   "action": "she types fast, a paper-plane reply flies off the screen, and she sings with a wink",
+   "lines": [
+    9,
+    9
+   ],
+   "keep": "her dark curly hair in a high bun, gold hoop earrings, the headset microphone, the teal blazer and the office"
+  },
+  {
+   "id": "s07",
+   "kind": "sing",
+   "who": "A",
+   "picture": "07-dancing.png",
+   "wear": "a fitted teal blazer over a white top",
+   "shot": "wide shot of the office, floating email windows",
+   "move": "static",
+   "action": "she dances between the windows and sings",
+   "lines": [
+    10,
+    11
+   ],
+   "keep": "her dark curly hair in a high bun, gold hoop earrings, the headset microphone, the teal blazer and the office"
+  },
+  {
+   "id": "s08",
+   "kind": "sing",
+   "who": "A",
+   "picture": "08-last-email.png",
+   "wear": "a fitted teal blazer over a white top",
+   "shot": "close-up portrait, a window behind her reads Per my last email",
+   "move": "push_close",
+   "action": "she leans toward the camera with a knowing smile and sings",
+   "lines": [
+    12,
+    13
+   ],
+   "keep": "her dark curly hair in a high bun, gold hoop earrings, the headset microphone, the teal blazer and the office"
+  }
+ ]
+}

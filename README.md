@@ -6,6 +6,16 @@ Ready-to-run notebooks for the tests on [The Token Desk](https://www.youtube.com
 |---|---|
 | [upscale-video](upscale-video/) | Makes a low-resolution video sharp with FlashVSR+, SeedVR2 or RelayVSR |
 
+## Video tutorials
+
+The files behind our step-by-step videos: prompts, scripts and what each step cost us.
+
+| Folder | What it does |
+|---|---|
+| [tutorials/flow-animated-episode](tutorials/flow-animated-episode/) | A short animated episode in Google Flow with the same character in every shot |
+| [tutorials/flow-music-song-and-video](tutorials/flow-music-song-and-video/) | A full song and its music video in Google Flow Music |
+| [tutorials/ai-music-video-colab](tutorials/ai-music-video-colab/) | Lip-syncing your own song with MiniMax H3 on a Colab GPU, driven by an agent |
+
 ## Running a notebook
 
 1. Open the notebook's folder and click **Open in Colab**.

@@ -1,0 +1,28 @@
+{
+ "note": "Pinned versions of ComfyUI, the FastH3 Omni nodes and the MiniMax H3 weights, tested together on a Colab G4. Change them together, and only after a test clip.",
+ "pins": {
+  "comfy": {
+   "repo": "Comfy-Org/ComfyUI",
+   "sha": "426f5eea52a7ece1dd599fff4cb6cd1f352ddd24",
+   "date": "2026-10-27T01:12:41Z"
+  },
+  "omni": {
+   "repo": "FastVideo/FastH3-Omni-Comfy",
+   "revision": "82eff2a6eee6c962846879f4bab52610a4df24d3"
+  },
+  "base": {
+   "repo": "Comfy-Org/MiniMax-H3",
+   "revision": "e5eb578a89295337b8ff433a035929ce0279e0b6"
+  }
+ },
+ "models": {
+  "omni_i8": "fasth3_omniref_8step_pruned_int8_convrot.safetensors",
+  "fl2va_i8": "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+  "fl2va_turbo8": "minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors",
+  "te": "qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+  "vv": "minimax_h3_video_vae_fp16.safetensors",
+  "av": "minimax_h3_audio_vae_fp32.safetensors"
+ },
+ "torch": "2.11.0",
+ "comfyKitchen": "0.2.40"
+}
