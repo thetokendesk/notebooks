@@ -1,0 +1,98 @@
+{
+  "qwen4": {
+    "model": "Qwen 4 35B-A3B",
+    "date": "2026-12-05",
+    "turn": 1,
+    "status": "done",
+    "wall_seconds": 202.2,
+    "agent_turns": 8,
+    "tool_calls": {
+      "write": 1,
+      "bash": 5,
+      "edit": 1
+    },
+    "tokens_out": 9032,
+    "decode_tok_s": 46.7,
+    "prefill_tok_s": 239.3,
+    "requests": 8,
+    "max_prompt_tokens": 10293,
+    "finish_reasons": {
+      "tool_calls": 7,
+      "stop": 1
+    },
+    "html_bytes": 17480,
+    "cap_minutes": 45,
+    "context": 49152,
+    "kv_cache": "f16",
+    "server": "llama-server -m Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf -c 49152 -ngl 999 -fa on -np 1 --jinja --fit off -ot per_layer_token_embd=CPU --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.0 --presence-penalty 0.0",
+    "vram_after_load_mib": 21534,
+    "vram_peak_mib": 21582,
+    "starts_without_errors": true,
+    "check": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "canvases": [
+        {
+          "w": 1280,
+          "h": 720,
+          "webgl": true
+        }
+      ]
+    },
+    "its_last_message": "Done. **`index.html`** \u2014 a self-contained 3D arcade game, ready to open in a browser.\n\n## NEON DRIFT \ud83c\udfc1\nA synthwave endless-runner where you pilot a hover-ship down a neon grid:\n\n**Gameplay**\n- **\u2190 \u2192 / A D** \u2014 steer (with banking tilt), **SPACE** \u2014 boost (drains/recharges an energy bar)\n- Collect spinning **gold orbs** to build a **combo multiplier up to \u00d79** (decays after 3s)\n- Dodge **red blocks** \u2014 3 hits and you're wrecked; hits grant brief invulnerability with blink effect\n- Speed auto-ramps over time; boost adds +45 on top\n\n**Juice**\n- Scrolling glowing grid floor, magenta rails, starfield, fog horizon\n- Particle system (additive-blended points): orb bursts, boost flame, engine trail, death explosion\n- Screen shake, red damage flash, ship hover-bob and steering tilt\n- Procedural WebAudio: speed-tracking sawtooth engine hum, combo-pitched pickup blips, crash sounds (initialized only on user click, so no autoplay errors)\n\n**Robustness checks done**\n- \u2705 JS passes `node --check`\n- \u2705 CDN URL verified live (caught a 404 on the cdnjs path \u2014 fixed to `r128`, plus a jsdelivr auto-fallback if the first CDN fails)\n- \u2705 Delta-time clamped, `dt`-based physics, resize handling, particle pooling (no GC churn), audio wrapped in try/catch\n\nTo play: `python3 -m http.server` in the folder (or just open the file directly), then click to start."
+  },
+  "inkling_22_nov": {
+    "model": "Inkling 2 Mini",
+    "date": "2026-11-22",
+    "cap_minutes": 40,
+    "turn": 1,
+    "status": "cap",
+    "wall_seconds": 2400.5,
+    "agent_turns": 20,
+    "tool_calls": {
+      "bash": 19,
+      "write": 1
+    },
+    "tokens_out": 53173,
+    "decode_tok_s": 27.9,
+    "requests": 23,
+    "max_prompt_tokens": 42586,
+    "finish_reasons": {
+      "tool_calls": 19,
+      "stop": 2,
+      "length": 1,
+      "none": 1
+    },
+    "html_bytes": 48411,
+    "continued": false,
+    "session": "same session",
+    "last_stop": null
+  },
+  "qwen38_22_nov": {
+    "model": "Qwen 3.8 27B",
+    "date": "2026-11-22",
+    "cap_minutes": 40,
+    "turn": 1,
+    "status": "done",
+    "wall_seconds": 3344.4,
+    "agent_turns": 4,
+    "tool_calls": {
+      "bash": 2,
+      "write": 1
+    },
+    "tokens_out": 43573,
+    "decode_tok_s": 13.4,
+    "requests": 5,
+    "max_prompt_tokens": 43970,
+    "finish_reasons": {
+      "tool_calls": 3,
+      "stop": 1,
+      "length": 1
+    },
+    "html_bytes": 42930,
+    "continued": false,
+    "session": "same session",
+    "last_stop": null
+  }
+}

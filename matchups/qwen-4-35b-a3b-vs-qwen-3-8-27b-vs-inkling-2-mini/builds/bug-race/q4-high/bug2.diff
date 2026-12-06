@@ -1,0 +1,112 @@
+diff --git a/src/Tokenizer.ts b/src/Tokenizer.ts
+index d4176e0..b0900f8 100644
+--- a/src/Tokenizer.ts
++++ b/src/Tokenizer.ts
+@@ -416,6 +416,7 @@ export class _Tokenizer<ParserOutput = string, RendererOutput = string> {
+       list.raw = list.raw.trimEnd();
+ 
+       // Item child tokens handled here at end because we needed to have the final item to trim it first
++      const taskCheckboxes: { item: Tokens.ListItem, checkboxToken: Tokens.Checkbox }[] = [];
+       for (const item of list.items) {
+         this.lexer.state.top = false;
+         item.tokens = this.lexer.blockTokens(item.text, []);
+@@ -440,22 +441,10 @@ export class _Tokenizer<ParserOutput = string, RendererOutput = string> {
+               checked: taskRaw[0] !== '[ ]',
+             };
+             item.checked = checkboxToken.checked;
+-            if (list.loose) {
+-              if (item.tokens[0] && ['paragraph', 'text'].includes(item.tokens[0].type) && 'tokens' in item.tokens[0] && item.tokens[0].tokens) {
+-                item.tokens[0].raw = checkboxToken.raw + item.tokens[0].raw;
+-                item.tokens[0].text = checkboxToken.raw + item.tokens[0].text;
+-                item.tokens[0].tokens.unshift(checkboxToken);
+-              } else {
+-                item.tokens.unshift({
+-                  type: 'paragraph',
+-                  raw: checkboxToken.raw,
+-                  text: checkboxToken.raw,
+-                  tokens: [checkboxToken],
+-                });
+-              }
+-            } else {
+-              item.tokens.unshift(checkboxToken);
+-            }
++            // Where the checkbox goes depends on whether the list is loose, but an item can
++            // make the whole list loose (e.g. by containing a nested list preceded by a blank
++            // line), so remember the insertion and do it after every item has been tokenized
++            taskCheckboxes.push({ item, checkboxToken });
+           }
+         } else if (item.task) {
+           item.task = false;
+@@ -470,6 +459,29 @@ export class _Tokenizer<ParserOutput = string, RendererOutput = string> {
+         }
+       }
+ 
++      // Insert checkboxes now that the looseness of the whole list is known, so that every item
++      // of the same list is rendered consistently
++      for (const { item, checkboxToken } of taskCheckboxes) {
++        if (!list.loose) {
++          item.tokens.unshift(checkboxToken);
++          continue;
++        }
++
++        const firstToken = item.tokens[0] as (Tokens.Paragraph | Tokens.Text) | undefined;
++        if (firstToken && ['paragraph', 'text'].includes(firstToken.type) && 'tokens' in firstToken && firstToken.tokens) {
++          firstToken.raw = checkboxToken.raw + firstToken.raw;
++          firstToken.text = checkboxToken.raw + firstToken.text;
++          firstToken.tokens.unshift(checkboxToken);
++        } else {
++          item.tokens.unshift({
++            type: 'paragraph',
++            raw: checkboxToken.raw,
++            text: checkboxToken.raw,
++            tokens: [checkboxToken],
++          });
++        }
++      }
++
+       // Set all items to loose if list is loose
+       if (list.loose) {
+         for (const item of list.items) {
+diff --git a/test/specs/new/loose_task_list_with_nested_list.html b/test/specs/new/loose_task_list_with_nested_list.html
+new file mode 100644
+index 0000000..5a5ee8c
+--- /dev/null
++++ b/test/specs/new/loose_task_list_with_nested_list.html
+@@ -0,0 +1,20 @@
++<ul>
++<li><p><input disabled="" type="checkbox"> Prepare the project</p>
++<ul>
++<li><input disabled="" type="checkbox"> Install dependencies</li>
++<li><input checked="" disabled="" type="checkbox"> Update Marked</li>
++<li><input disabled="" type="checkbox"> Check the rendering</li>
++</ul>
++</li>
++<li><p><input checked="" disabled="" type="checkbox"> Run the tests</p>
++<ul>
++<li><p><input checked="" disabled="" type="checkbox"> Test lists</p>
++</li>
++<li><p><input disabled="" type="checkbox"> Test tables</p>
++<ul>
++<li><input disabled="" type="checkbox"> Test nested cases</li>
++</ul>
++</li>
++</ul>
++</li>
++</ul>
+diff --git a/test/specs/new/loose_task_list_with_nested_list.md b/test/specs/new/loose_task_list_with_nested_list.md
+new file mode 100644
+index 0000000..aef580a
+--- /dev/null
++++ b/test/specs/new/loose_task_list_with_nested_list.md
+@@ -0,0 +1,11 @@
++* [ ] Prepare the project
++
++  * [ ] Install dependencies
++  * [x] Update Marked
++  * [ ] Check the rendering
++* [x] Run the tests
++
++  * [x] Test lists
++  * [ ] Test tables
++
++    * [ ] Test nested cases

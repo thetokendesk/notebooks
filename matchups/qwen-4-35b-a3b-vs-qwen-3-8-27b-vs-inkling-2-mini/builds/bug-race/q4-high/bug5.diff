@@ -1,0 +1,34 @@
+diff --git a/src/Tokenizer.ts b/src/Tokenizer.ts
+index e6f900d..79699bd 100644
+--- a/src/Tokenizer.ts
++++ b/src/Tokenizer.ts
+@@ -150,6 +150,15 @@ export class _Tokenizer<ParserOutput = string, RendererOutput = string> {
+     const cap = this.rules.block.blockquote.exec(src);
+     if (cap) {
+       let lines = rtrim(cap[0], '\n').split('\n');
++      // An unquoted line starting an ordered list item cannot lazily continue
++      // the blockquote, so end the blockquote there; the remaining lines are
++      // parsed as sibling blocks by the caller.
++      for (let i = 1; i < lines.length; i++) {
++        if (!this.rules.other.blockquoteStart.test(lines[i]) && this.rules.other.nonLazyContinuation.test(lines[i])) {
++          lines = lines.slice(0, i);
++          break;
++        }
++      }
+       let raw = '';
+       let text = '';
+       const tokens: Token[] = [];
+diff --git a/src/rules.ts b/src/rules.ts
+index db8ebab..4f2afd1 100644
+--- a/src/rules.ts
++++ b/src/rules.ts
+@@ -55,6 +55,9 @@ export const other = {
+   blankLine: /^[ \t]*$/,
+   doubleBlankLine: /\n[ \t]*\n[ \t]*$/,
+   blockquoteStart: /^ {0,3}>/,
++  // An unquoted line starting an ordered list item can never be a lazy
++  // continuation of the blockquote's content, so it ends the blockquote.
++  nonLazyContinuation: /^ {0,3}\d{1,9}[.)](?:[ \t]|$)/,
+   blockquoteSetextReplace: /\n {0,3}((?:=+|-+) *)(?=\n|$)/g,
+   blockquoteSetextReplace2: /^ {0,3}>[ \t]?/gm,
+   listReplaceNesting: /^ {1,4}(?=( {4})*[^ ])/g,

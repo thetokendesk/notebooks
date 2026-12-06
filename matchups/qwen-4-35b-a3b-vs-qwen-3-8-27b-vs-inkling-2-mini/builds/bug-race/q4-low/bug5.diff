@@ -1,0 +1,36 @@
+diff --git a/src/rules.ts b/src/rules.ts
+index db8ebab..6ed519c 100644
+--- a/src/rules.ts
++++ b/src/rules.ts
+@@ -163,20 +163,28 @@ const html = edit(
+   .replace('attribute', / +[a-zA-Z:_][\w.:-]*(?: *= *"[^"\n]*"| *= *'[^'\n]*'| *= *[^\s"'=<>`]+)?/)
+   .getRegex();
+ 
+-const paragraph = edit(_paragraph)
++const makeParagraph = (listInterrupt: string) => edit(_paragraph)
+   .replace('hr', hr)
+   .replace('heading', ' {0,3}#{1,6}(?:\\s|$)')
+   .replace('|lheading', '') // setext headings don't interrupt commonmark paragraphs
+   .replace('|table', '')
+   .replace('blockquote', ' {0,3}>')
+   .replace('fences', ' {0,3}(?:`{3,}(?=[^`\\n]*\\n)|~{3,})[^\\n]*\\n')
+-  .replace('list', ' {0,3}(?:[*+-]|1[.)])[ \\t]+[^ \\t\\n]') // only non-empty lists starting from 1 can interrupt
++  .replace('list', listInterrupt)
+   .replace('html', '</?(?:tag)(?: +|\\n|/?>)|<(?:script|pre|style|textarea|!--)')
+   .replace('tag', _tag) // pars can be interrupted by type (6) html blocks
+   .getRegex();
+ 
++const paragraph = makeParagraph(' {0,3}(?:[*+-]|1[.)])[ \\t]+[^ \\t\\n]'); // only non-empty lists starting from 1 can interrupt
++
++// Inside a blockquote, any line that starts a list item ends the quote:
++// such a line always opens a new list block at the outer level, even when
++// it could not interrupt a normal paragraph (e.g. an ordered list starting
++// with a number other than 1).
++const blockquoteParagraph = makeParagraph(' {0,3}(?:[*+-]|\\d{1,9}[.)])(?:[ \\t]|$)');
++
+ const blockquote = edit(/^( {0,3}> ?(paragraph|[^\n]*)(?:\n|$))+/)
+-  .replace('paragraph', paragraph)
++  .replace('paragraph', blockquoteParagraph)
+   .getRegex();
+ 
+ /**

@@ -1,0 +1,36 @@
+diff --git a/src/Tokenizer.ts b/src/Tokenizer.ts
+index 6631542..a04672b 100644
+--- a/src/Tokenizer.ts
++++ b/src/Tokenizer.ts
+@@ -255,7 +255,7 @@ export class _Tokenizer<ParserOutput = string, RendererOutput = string> {
+           // blockquote continuation cannot be preceded by a code block
+           break;
+         } else if (lastToken?.type === 'blockquote') {
+-          // include continuation in nested blockquote
++          // include continuation
+           const oldToken = lastToken as Tokens.Blockquote;
+           // The continuation lines belong to the same nesting frame as the
+           // nested blockquote, which already had one '>' marker stripped, so
+@@ -266,7 +266,21 @@ export class _Tokenizer<ParserOutput = string, RendererOutput = string> {
+           const newToken = this.blockquote(newText)!;
+           tokens[tokens.length - 1] = newToken;
+ 
+-          raw = `${raw}\n${continuation}`;
++          // Only mirror the lines that the re-tokenized nested blockquote
++          // actually consumed into `raw`. Anything left over belongs to
++          // whatever follows this blockquote (e.g. the lazy paragraph in
++          // "\n>>\ntext") and must stay unconsumed or it gets dropped.
++          const rest = newText.substring(newToken.raw.length);
++          let consumedCont = continuation;
++          if (rest !== '') {
++            const remainder = rest.startsWith('\n') ? rest.slice(1) : rest;
++            const remainingCount = remainder === '' ? 0 : remainder.split('\n').length;
++            const contLines = continuation.split('\n');
++            consumedCont = contLines.slice(0, Math.max(contLines.length - remainingCount, 0)).join('\n');
++          }
++          if (consumedCont !== '') {
++            raw = `${raw}\n${consumedCont}`;
++          }
+           text = text.substring(0, text.length - oldToken.text.length) + newToken.text;
+           break;
+         } else if (lastToken?.type === 'list') {

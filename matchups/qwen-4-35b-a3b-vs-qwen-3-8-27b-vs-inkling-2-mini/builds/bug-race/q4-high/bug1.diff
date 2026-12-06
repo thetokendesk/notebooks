@@ -1,0 +1,135 @@
+diff --git a/src/Tokenizer.ts b/src/Tokenizer.ts
+index 6631542..ea0bd1d 100644
+--- a/src/Tokenizer.ts
++++ b/src/Tokenizer.ts
+@@ -230,6 +230,7 @@ export class _Tokenizer<ParserOutput = string, RendererOutput = string> {
+         lines = lines.slice(i);
+ 
+         const currentRaw = currentLines.join('\n');
++        const prevRaw = raw;
+         const currentText = currentRaw
+           // precede setext continuation with 4 spaces so it isn't a setext
+           .replace(this.rules.other.blockquoteSetextReplace, '\n    $1')
+@@ -262,12 +263,32 @@ export class _Tokenizer<ParserOutput = string, RendererOutput = string> {
+           // strip one marker from them too. Otherwise a restated marker after a
+           // lazy line is re-parsed as a spurious deeper blockquote.
+           const continuation = lines.join('\n');
+-          const newText = oldToken.raw + '\n' + continuation.replace(this.rules.other.blockquoteSetextReplace2, '');
++          const strippedContinuation = continuation.replace(this.rules.other.blockquoteSetextReplace2, '');
++          const newText = `${oldToken.raw}\n${strippedContinuation}`;
+           const newToken = this.blockquote(newText)!;
+           tokens[tokens.length - 1] = newToken;
+ 
+-          raw = `${raw}\n${continuation}`;
+           text = text.substring(0, text.length - oldToken.text.length) + newToken.text;
++
++          if (newToken.raw.length >= newText.length) {
++            // the retokenized nested blockquote consumed every continuation line
++            raw = `${prevRaw ? `${prevRaw}\n` : ''}${currentRaw}\n${continuation}`;
++          } else {
++            // The retokenized nested blockquote did not consume all of the
++            // continuation lines (an empty nested blockquote cannot absorb
++            // them). End this blockquote where the retokenized token ends so
++            // the parent lexer parses the remaining lines.
++            const strippedLines = strippedContinuation.split('\n');
++            const consumedStripped = newToken.raw.length - oldToken.raw.length - 1;
++            let strippedPos = 0;
++            let i = 0;
++            while (i < strippedLines.length && strippedPos + strippedLines[i].length + 1 <= consumedStripped) {
++              strippedPos += strippedLines[i].length + 1;
++              i++;
++            }
++            const covered = [...currentLines, ...lines.slice(0, i)].join('\n');
++            raw = prevRaw ? `${prevRaw}\n${covered}` : covered;
++          }
+           break;
+         } else if (lastToken?.type === 'list') {
+           // include continuation in nested list
+diff --git a/test/specs/new/blockquote_after_empty_nested_blockquote.html b/test/specs/new/blockquote_after_empty_nested_blockquote.html
+new file mode 100644
+index 0000000..f70ca82
+--- /dev/null
++++ b/test/specs/new/blockquote_after_empty_nested_blockquote.html
+@@ -0,0 +1,8 @@
++<blockquote>
++<blockquote>
++</blockquote>
++</blockquote>
++<p>text</p>
++<blockquote>
++<p>more</p>
++</blockquote>
+diff --git a/test/specs/new/blockquote_after_empty_nested_blockquote.md b/test/specs/new/blockquote_after_empty_nested_blockquote.md
+new file mode 100644
+index 0000000..ed68325
+--- /dev/null
++++ b/test/specs/new/blockquote_after_empty_nested_blockquote.md
+@@ -0,0 +1,3 @@
++>>
++text
++> more
+\ No newline at end of file
+diff --git a/test/specs/new/empty_deep_nested_blockquote.html b/test/specs/new/empty_deep_nested_blockquote.html
+new file mode 100644
+index 0000000..6f0391e
+--- /dev/null
++++ b/test/specs/new/empty_deep_nested_blockquote.html
+@@ -0,0 +1,7 @@
++<blockquote>
++<blockquote>
++<blockquote>
++</blockquote>
++</blockquote>
++</blockquote>
++<p>text</p>
+diff --git a/test/specs/new/empty_deep_nested_blockquote.md b/test/specs/new/empty_deep_nested_blockquote.md
+new file mode 100644
+index 0000000..4c5a19a
+--- /dev/null
++++ b/test/specs/new/empty_deep_nested_blockquote.md
+@@ -0,0 +1,2 @@
++>>>
++text
+\ No newline at end of file
+diff --git a/test/specs/new/empty_nested_blockquote.html b/test/specs/new/empty_nested_blockquote.html
+new file mode 100644
+index 0000000..2062b86
+--- /dev/null
++++ b/test/specs/new/empty_nested_blockquote.html
+@@ -0,0 +1,5 @@
++<blockquote>
++<blockquote>
++</blockquote>
++</blockquote>
++<p>text</p>
+diff --git a/test/specs/new/empty_nested_blockquote.md b/test/specs/new/empty_nested_blockquote.md
+new file mode 100644
+index 0000000..0db8729
+--- /dev/null
++++ b/test/specs/new/empty_nested_blockquote.md
+@@ -0,0 +1,2 @@
++>>
++text
+\ No newline at end of file
+diff --git a/test/specs/new/empty_nested_blockquote_with_paragraph.html b/test/specs/new/empty_nested_blockquote_with_paragraph.html
+new file mode 100644
+index 0000000..76ae62d
+--- /dev/null
++++ b/test/specs/new/empty_nested_blockquote_with_paragraph.html
+@@ -0,0 +1,6 @@
++<blockquote>
++<p>quote</p>
++<blockquote>
++</blockquote>
++</blockquote>
++<p>text</p>
+diff --git a/test/specs/new/empty_nested_blockquote_with_paragraph.md b/test/specs/new/empty_nested_blockquote_with_paragraph.md
+new file mode 100644
+index 0000000..a75f7a3
+--- /dev/null
++++ b/test/specs/new/empty_nested_blockquote_with_paragraph.md
+@@ -0,0 +1,3 @@
++> quote
++>>
++text
+\ No newline at end of file

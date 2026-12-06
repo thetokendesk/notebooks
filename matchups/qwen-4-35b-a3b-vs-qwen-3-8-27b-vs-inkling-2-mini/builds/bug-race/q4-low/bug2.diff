@@ -1,0 +1,44 @@
+diff --git a/src/Tokenizer.ts b/src/Tokenizer.ts
+index d4176e0..a88cab7 100644
+--- a/src/Tokenizer.ts
++++ b/src/Tokenizer.ts
+@@ -425,9 +425,12 @@ export class _Tokenizer<ParserOutput = string, RendererOutput = string> {
+           item.text = item.text.replace(this.rules.other.listReplaceTask, '');
+           itemToken.raw = itemToken.raw.replace(this.rules.other.listReplaceTask, '');
+           itemToken.text = itemToken.text.replace(this.rules.other.listReplaceTask, '');
++          // Replace the first occurrence only, so nested lists' checkboxes are not stripped
++          const replaceTaskInQueue = (str: string) => str.replace(this.rules.other.listReplaceTask, '');
+           for (let i = this.lexer.inlineQueue.length - 1; i >= 0; i--) {
+-            if (this.rules.other.listIsTask.test(this.lexer.inlineQueue[i].src)) {
+-              this.lexer.inlineQueue[i].src = this.lexer.inlineQueue[i].src.replace(this.rules.other.listReplaceTask, '');
++            const queueItem = this.lexer.inlineQueue[i];
++            if (this.rules.other.listIsTask.test(queueItem.src)) {
++              queueItem.src = replaceTaskInQueue(queueItem.src);
+               break;
+             }
+           }
+@@ -441,17 +444,19 @@ export class _Tokenizer<ParserOutput = string, RendererOutput = string> {
+             };
+             item.checked = checkboxToken.checked;
+             if (list.loose) {
+-              if (item.tokens[0] && ['paragraph', 'text'].includes(item.tokens[0].type) && 'tokens' in item.tokens[0] && item.tokens[0].tokens) {
+-                item.tokens[0].raw = checkboxToken.raw + item.tokens[0].raw;
+-                item.tokens[0].text = checkboxToken.raw + item.tokens[0].text;
+-                item.tokens[0].tokens.unshift(checkboxToken);
++              // In loose lists the first token should be a paragraph; prepend the checkbox inside it
++              const paraToken = item.tokens[0]?.type === 'paragraph' || item.tokens[0]?.type === 'text' ? item.tokens[0] : undefined;
++              if (paraToken && 'tokens' in paraToken && paraToken.tokens) {
++                paraToken.raw = checkboxToken.raw + paraToken.raw;
++                paraToken.text = checkboxToken.raw + paraToken.text;
++                paraToken.tokens.unshift(checkboxToken);
+               } else {
+                 item.tokens.unshift({
+                   type: 'paragraph',
+                   raw: checkboxToken.raw,
+                   text: checkboxToken.raw,
+                   tokens: [checkboxToken],
+-                });
++                } as Tokens.Paragraph);
+               }
+             } else {
+               item.tokens.unshift(checkboxToken);
