@@ -1,0 +1,86 @@
+{
+  "astra": {
+    "model": "gpt-6.2-astra",
+    "setting": "reasoning high",
+    "turns": [
+      {
+        "turn": 1,
+        "seconds": 812,
+        "inputTokens": 1152,
+        "outputTokens": 10596,
+        "listUsd": 0.4331
+      },
+      {
+        "turn": 2,
+        "seconds": 435,
+        "inputTokens": 11781,
+        "outputTokens": 16069,
+        "listUsd": 0.737
+      },
+      {
+        "turn": 3,
+        "seconds": 790,
+        "inputTokens": 91749,
+        "outputTokens": 36809,
+        "listUsd": 2.2064
+      }
+    ],
+    "totalListUsd": 3.3765
+  },
+  "astra63": {
+    "model": "gpt-6.3-astra",
+    "setting": "reasoning high",
+    "turns": [
+      {
+        "turn": 1,
+        "seconds": 561,
+        "inputTokens": 83,
+        "outputTokens": 27598,
+        "listUsd": 1.1046
+      },
+      {
+        "turn": 2,
+        "seconds": 948,
+        "inputTokens": 27714,
+        "outputTokens": 47238,
+        "listUsd": 2.1112
+      },
+      {
+        "turn": 3,
+        "seconds": 1012,
+        "inputTokens": 74985,
+        "outputTokens": 50414,
+        "listUsd": 2.6164
+      }
+    ],
+    "totalListUsd": 5.8322
+  },
+  "fable": {
+    "model": "claude-fable-5-2 (effort high)",
+    "setting": "effort high",
+    "turns": [
+      {
+        "turn": 1,
+        "seconds": 615,
+        "inputTokens": 98,
+        "outputTokens": 70804,
+        "listUsd": 2.8329
+      },
+      {
+        "turn": 2,
+        "seconds": 981,
+        "inputTokens": 70945,
+        "outputTokens": 114808,
+        "listUsd": 5.1599
+      },
+      {
+        "turn": 3,
+        "seconds": 732,
+        "inputTokens": 185795,
+        "outputTokens": 90675,
+        "listUsd": 5.1134
+      }
+    ],
+    "totalListUsd": 13.1062
+  }
+}
