@@ -1,5 +1,7 @@
 # GPT-6.3 Astra vs 6.2 vs Claude Fable: Same Tests, Big Jump
 
+The video: https://youtu.be/J7H39wN6_TQ
+
 Every model got the same prompts, one try each, and every result is here as it came. Prices are each maker's list price for the tokens the model used.
 
 ## GPT-6.3 Astra vs 6.2 vs Claude Fable: Same Tests, Big Jump
